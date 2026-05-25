@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Roadmap · PathForge{% endblock %}
+{% block head %}
+<script src="https://d3js.org/d3.v7.min.js"></script>
+{% endblock %}
+{% block content %}
+<section class="roadmap-view" data-roadmap-id="{{ roadmap_id }}">
+  <header class="roadmap-header">
+    <div>
+      <h1 id="roadmap-title">Loading...</h1>
+      <p class="muted" id="roadmap-subtitle"></p>
+    </div>
+    <div class="level-tabs" id="level-tabs">
+      <button data-level="beginner" class="active">Beginner</button>
+      <button data-level="intermediate">Intermediate</button>
+      <button data-level="master">Master</button>
+    </div>
+  </header>
+
+  <div class="roadmap-grid">
+    <div class="graph-panel">
+      <div id="legend" class="legend">
+        <span><span class="dot dot-todo"></span> Not done</span>
+        <span><span class="dot dot-done"></span> Completed</span>
+        <span class="hint">Click a node to toggle completion.</span>
+      </div>
+      <svg id="graph"></svg>
+    </div>
+
+    <aside class="chat-panel">
+      <h2>Refine roadmap</h2>
+      <p class="muted small">
+        Ask the assistant to <em>add</em> or <em>remove</em> a single topic.
+      </p>
+      <div id="chat-log" class="chat-log"></div>
+      <form id="chat-form" class="chat-form">
+        <input
+          id="chat-input"
+          name="message"
+          placeholder="e.g. Add a topic about Helm to intermediate"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="primary">Send</button>
+      </form>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/roadmap.js') }}"></script>
+{% endblock %}

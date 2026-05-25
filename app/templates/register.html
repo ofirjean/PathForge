@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Register · PathForge{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Create your account</h1>
+  <form id="register-form" class="form">
+    <label>
+      <span>Username</span>
+      <input name="username" autocomplete="username" required minlength="3" />
+    </label>
+    <label>
+      <span>Email</span>
+      <input name="email" type="email" autocomplete="email" required />
+    </label>
+    <label>
+      <span>Password</span>
+      <input
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        required
+        minlength="6"
+      />
+    </label>
+    <button type="submit" class="primary">Create account</button>
+    <p class="form-error" id="register-error" hidden></p>
+  </form>
+  <p class="muted center">
+    Already have an account? <a href="/">Sign in</a>
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+{% endblock %}

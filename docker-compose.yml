@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pathforge-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pathforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pathforge}
+      POSTGRES_DB: ${POSTGRES_DB:-pathforge}
+    volumes:
+      - pathforge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pathforge} -d ${POSTGRES_DB:-pathforge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+    networks:
+      - pathforge-net
+
+  web:
+    build: .
+    container_name: pathforge-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pathforge}:${POSTGRES_PASSWORD:-pathforge}@db:5432/${POSTGRES_DB:-pathforge}
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-change-me}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-jwt-secret-change-me}
+      JWT_EXPIRATION_HOURS: ${JWT_EXPIRATION_HOURS:-24}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      AUTO_CREATE_TABLES: "1"
+    ports:
+      - "4567:4567"
+    networks:
+      - pathforge-net
+
+volumes:
+  pathforge_pgdata:
+
+networks:
+  pathforge-net:
+    driver: bridge

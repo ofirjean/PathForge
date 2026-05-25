@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}All Topics · PathForge{% endblock %}
+{% block content %}
+<section class="all-topics">
+  <header class="dashboard-header">
+    <div>
+      <h1>All topics</h1>
+      <p class="muted">Every topic across every roadmap, in one place.</p>
+    </div>
+    <input
+      type="search"
+      id="topic-filter"
+      placeholder="Filter topics..."
+      class="filter-input"
+    />
+  </header>
+  <div id="topics-table-wrap">
+    <table class="topics-table" id="topics-table">
+      <thead>
+        <tr>
+          <th>Done</th>
+          <th>Topic</th>
+          <th>Level</th>
+          <th>Roadmap</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody id="topics-body"></tbody>
+    </table>
+    <p id="empty" class="muted center" hidden>No topics found.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/all_topics.js') }}"></script>
+{% endblock %}

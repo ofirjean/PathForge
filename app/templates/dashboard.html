@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · PathForge{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <header class="dashboard-header">
+    <div>
+      <h1>Your roadmaps</h1>
+      <p class="muted" id="welcome"></p>
+    </div>
+    <button id="new-roadmap-btn" class="primary">+ New roadmap</button>
+  </header>
+
+  <dialog id="new-roadmap-dialog" class="dialog">
+    <form id="new-roadmap-form" method="dialog" class="form">
+      <h2>Generate a new roadmap</h2>
+      <p class="muted">
+        Pick any topic and we'll design a 3-level path for you.
+      </p>
+      <label>
+        <span>Topic</span>
+        <input
+          name="topic"
+          placeholder="e.g. Kubernetes, Rust, Music Theory"
+          required
+        />
+      </label>
+      <p class="form-error" id="new-roadmap-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-new-roadmap">Cancel</button>
+        <button type="submit" class="primary" id="generate-btn">
+          Generate
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="roadmaps-grid" class="roadmaps-grid"></div>
+  <p id="empty-state" class="muted center" hidden>
+    No roadmaps yet. Click <strong>+ New roadmap</strong> to forge one.
+  </p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+# Copy this to terraform.tfvars and fill in real values.
+# terraform.tfvars is gitignored.
+
+project_name      = "pathforge"
+web_image         = "pathforge:local"
+build_local_image = true
+
+postgres_user     = "pathforge"
+postgres_password = "change-me"
+postgres_db       = "pathforge"
+
+secret_key      = "generate-a-long-random-string"
+jwt_secret_key  = "generate-another-long-random-string"
+
+groq_api_key = "your-groq-api-key-here"
+groq_model   = "llama-3.3-70b-versatile"
